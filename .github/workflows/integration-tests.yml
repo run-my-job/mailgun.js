@@ -1,22 +1,13 @@
 name: Integration Tests
 
-on:
-  push:
-    branches:
-      - master
-      - main
-  pull_request:
-    branches:
-      - master
-      - main
-
+on: push
 jobs:
   integration_node:
     name: node.js
     strategy:
       matrix:
         node-version: [18.x, 20.x, 22.x]
-    runs-on: 'ubuntu-latest'
+    runs-on: 'puzl-ubuntu-latest'
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -35,11 +26,11 @@ jobs:
         run: npm run build
 
       - name: Run Node.js related integration tests
-        run:  npm run test:integration:node
+        run: npm run test:integration:node
 
   integration_browser:
     name: browser
-    runs-on: 'ubuntu-latest'
+    runs-on: 'puzl-ubuntu-latest'
     steps:
       - name: Checkout
         uses: actions/checkout@v3
@@ -52,7 +43,8 @@ jobs:
         run: npm ci
 
       - name: Copy dist for test server
-        run: cp -R ${{github.workspace}}/dist/* ${{github.workspace}}/tests/integration/browser/server/dist/
+        run: cp -R ${{github.workspace}}/dist/* 
+          ${{github.workspace}}/tests/integration/browser/server/dist/
 
       - name: Show folder for test server
         run: ls -la ${{github.workspace}}/tests/integration/browser/server/dist/
@@ -70,7 +62,8 @@ jobs:
 
       - run: curl -vvvv http://localhost:3000/pages/AMD.html && cat log.txt
       - run: curl -vvvv http://localhost:3000/pages/ESM.html && cat log.txt
-      - run: curl -vvvv http://localhost:3000/pages/ESM-dynamic.html && cat log.txt
+      - run: curl -vvvv http://localhost:3000/pages/ESM-dynamic.html && cat 
+          log.txt
 
       - name: Run Browser integration tests
         run: npm run test:integration:browser
